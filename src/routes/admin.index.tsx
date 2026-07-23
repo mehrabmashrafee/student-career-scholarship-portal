@@ -4,7 +4,7 @@ import { DashboardShell } from "@/components/site/DashboardShell";
 import { stats, opportunities, users } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({ meta: [{ title: "Admin Dashboard — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Admin Dashboard — Student Career & Scholarship Portal" }] }),
   component: AdminDashboard,
 });
 

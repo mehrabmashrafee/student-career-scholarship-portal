@@ -30,7 +30,7 @@ import { Footer } from "@/components/site/Footer";
 import { OpportunityCard } from "@/components/site/OpportunityCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { opportunities, categories, faqs, notifications } from "@/lib/mock-data";
+import { opportunities, categories, faqs, notifications, testimonials } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -57,6 +57,7 @@ function Landing() {
       <Categories />
       <Featured />
       <Latest />
+      <Testimonials />
       <HowItWorks />
       <WhyUs />
       <NotificationsPreview />
@@ -76,60 +77,54 @@ function Hero() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-background to-card/40">
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.16),_transparent_45%),linear-gradient(135deg,_#f8fbff_0%,_#eef5ff_100%)]">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute right-0 top-40 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
+        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute right-0 top-32 h-96 w-96 rounded-full bg-sky-300/25 blur-3xl" />
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-12">
-          {/* LEFT */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-3 py-1 text-xs font-semibold text-primary shadow-sm">
               <Sparkles className="h-3.5 w-3.5" />
               1,200+ verified opportunities
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-              Find Scholarships,<br />
-              Internships &amp;<br />
-              Career <span className="text-primary">Opportunities</span>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Find Scholarships,
+              <br />
+              Internships &
+              <br />
+              <span className="bg-gradient-to-r from-primary to-sky-600 bg-clip-text text-transparent">Career Opportunities</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-              Discover verified scholarships, internships, research programs, competitions, and career opportunities from trusted organizations. Search, save, and track everything in one place.
+            <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+              Discover scholarship, internship, and job opportunities from trusted organizations with a polished experience built for students.
             </p>
-
-            {/* Search */}
-            <div className="mt-7 flex max-w-xl items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-card">
-              <Search className="ml-2 h-5 w-5 shrink-0 text-muted-foreground" />
-              <Input
-                placeholder="Search scholarships, internships, jobs..."
-                className="h-11 flex-1 border-0 bg-transparent text-base shadow-none focus-visible:ring-0"
-              />
-              <Button asChild size="lg" className="h-11 rounded-xl px-6">
+            <div className="mt-7 flex max-w-xl flex-col gap-3 rounded-[1.75rem] border border-white/70 bg-white/80 p-3 shadow-[0_20px_80px_-40px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:flex-row sm:items-center">
+              <div className="flex flex-1 items-center gap-2 rounded-2xl border border-border/60 bg-background/70 px-3">
+                <Search className="h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search scholarships, internships, jobs..."
+                  className="h-11 flex-1 border-0 bg-transparent text-base shadow-none focus-visible:ring-0"
+                />
+              </div>
+              <Button asChild size="lg" className="h-11 rounded-2xl px-6">
                 <Link to="/student/search">Search</Link>
               </Button>
             </div>
-
-            {/* Trust badges */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
               {badges.map((b) => (
-                <span key={b} className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  <BadgeCheck className="h-4 w-4 text-secondary" />
+                <span key={b} className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                  <BadgeCheck className="h-4 w-4 text-primary" />
                   {b}
                 </span>
               ))}
             </div>
           </div>
-
-          {/* RIGHT — illustration */}
           <div className="relative hidden lg:block">
             <div className="relative mx-auto aspect-square w-full max-w-lg">
-              {/* Background blobs */}
-              <div className="absolute left-6 top-6 h-3/4 w-3/4 rounded-[2.5rem] bg-gradient-to-br from-primary/15 to-primary/5" />
-              <div className="absolute bottom-8 right-4 h-2/3 w-2/3 rounded-[2.5rem] bg-gradient-to-tr from-secondary/15 to-primary/5" />
-
-              {/* Main card — student on laptop */}
-              <div className="absolute left-1/2 top-1/2 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-border bg-card p-6 shadow-card">
+              <div className="absolute left-6 top-6 h-3/4 w-3/4 rounded-[2.5rem] bg-gradient-to-br from-primary/20 to-sky-200/60" />
+              <div className="absolute bottom-8 right-4 h-2/3 w-2/3 rounded-[2.5rem] bg-gradient-to-tr from-slate-200/90 to-primary/10" />
+              <div className="absolute left-1/2 top-1/2 w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-[0_30px_100px_-40px_rgba(15,23,42,0.45)] backdrop-blur-xl">
                 <div className="flex items-center gap-3">
                   <div className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-primary">
                     <GraduationCap className="h-5 w-5" />
@@ -139,31 +134,30 @@ function Hero() {
                     <div className="mt-1.5 h-2 w-16 rounded bg-muted/60" />
                   </div>
                 </div>
-                {/* Fake browser / laptop screen */}
-                <div className="mt-4 overflow-hidden rounded-xl border border-border bg-muted/30">
-                  <div className="flex items-center gap-1 border-b border-border bg-card px-3 py-2">
+                <div className="mt-4 overflow-hidden rounded-2xl border border-border/60 bg-slate-50/80">
+                  <div className="flex items-center gap-1 border-b border-border/60 bg-white/80 px-3 py-2">
                     <span className="h-2 w-2 rounded-full bg-red-400/70" />
                     <span className="h-2 w-2 rounded-full bg-amber-400/70" />
                     <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
                     <div className="ml-3 h-4 flex-1 rounded bg-muted" />
                   </div>
                   <div className="space-y-2 p-4">
-                    <div className="flex items-center gap-2 rounded-lg bg-card p-2 shadow-soft">
+                    <div className="flex items-center gap-2 rounded-xl bg-white p-2 shadow-sm">
                       <div className="h-6 w-6 rounded-md bg-primary/15" />
                       <div className="flex-1">
                         <div className="h-2 w-3/4 rounded bg-muted" />
                         <div className="mt-1 h-1.5 w-1/2 rounded bg-muted/60" />
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 rounded-lg bg-card p-2 shadow-soft">
-                      <div className="h-6 w-6 rounded-md bg-secondary/20" />
+                    <div className="flex items-center gap-2 rounded-xl bg-white p-2 shadow-sm">
+                      <div className="h-6 w-6 rounded-md bg-sky-100" />
                       <div className="flex-1">
                         <div className="h-2 w-2/3 rounded bg-muted" />
                         <div className="mt-1 h-1.5 w-1/3 rounded bg-muted/60" />
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 rounded-lg bg-card p-2 shadow-soft">
-                      <div className="h-6 w-6 rounded-md bg-accent/25" />
+                    <div className="flex items-center gap-2 rounded-xl bg-white p-2 shadow-sm">
+                      <div className="h-6 w-6 rounded-md bg-emerald-100" />
                       <div className="flex-1">
                         <div className="h-2 w-4/5 rounded bg-muted" />
                         <div className="mt-1 h-1.5 w-1/2 rounded bg-muted/60" />
@@ -172,13 +166,8 @@ function Hero() {
                   </div>
                 </div>
               </div>
-
-              {/* Floating opportunity cards */}
               {floatCards.map((c) => (
-                <div
-                  key={c.label}
-                  className={`absolute ${c.pos} flex items-center gap-2.5 rounded-2xl border border-border bg-card p-3 pr-4 shadow-card`}
-                >
+                <div key={c.label} className={`absolute ${c.pos} flex items-center gap-2.5 rounded-2xl border border-white/80 bg-white/90 p-3 pr-4 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.4)]`}>
                   <div className={`grid h-9 w-9 place-items-center rounded-xl ${c.tone}`}>
                     <c.icon className="h-4.5 w-4.5" />
                   </div>
@@ -188,10 +177,8 @@ function Hero() {
                   </div>
                 </div>
               ))}
-
-              {/* Notification card */}
-              <div className="absolute right-[-4%] bottom-[18%] flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 shadow-card">
-                <div className="grid h-7 w-7 place-items-center rounded-full bg-secondary/15 text-secondary">
+              <div className="absolute right-[-4%] bottom-[18%] flex items-center gap-2 rounded-xl border border-white/80 bg-white/90 px-3 py-2 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.4)]">
+                <div className="grid h-7 w-7 place-items-center rounded-full bg-sky-100 text-primary">
                   <Bell className="h-3.5 w-3.5" />
                 </div>
                 <div>
@@ -216,7 +203,7 @@ function Stats() {
     { value: "14,920", label: "Successful Applications" },
   ];
   return (
-    <section className="border-y border-border bg-card">
+    <section className="border-y border-border bg-white/70">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
         {items.map((s) => (
           <div key={s.label} className="text-center">
@@ -303,6 +290,38 @@ function Latest() {
       <div id="jobs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {latest.map((o) => (
           <OpportunityCard key={o.id} opp={o} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What students are saying</h2>
+        <p className="mt-3 text-muted-foreground">Trusted by ambitious students across the globe.</p>
+      </div>
+      <div className="mt-10 grid gap-6 lg:grid-cols-3">
+        {testimonials.map((t) => (
+          <div key={t.name} className="rounded-[1.5rem] border border-border bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-1 text-amber-500">
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <span key={idx}>★</span>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-7 text-slate-600">“{t.quote}”</p>
+            <div className="mt-6 flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                {t.avatar}
+              </div>
+              <div>
+                <p className="font-semibold text-slate-900">{t.name}</p>
+                <p className="text-sm text-muted-foreground">{t.role}</p>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </section>
@@ -451,7 +470,7 @@ function Faq() {
 function Cta() {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary p-10 text-center shadow-card sm:p-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary to-sky-700 p-10 text-center shadow-[0_30px_100px_-40px_rgba(37,99,235,0.45)] sm:p-16">
         <div className="absolute inset-0 -z-0 opacity-10 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:24px_24px]" />
         <div className="relative">
           <BadgeCheck className="mx-auto h-10 w-10 text-primary-foreground" />

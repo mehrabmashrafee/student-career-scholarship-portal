@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/register")({
-  head: () => ({ meta: [{ title: "Create your CareerScope account" }] }),
+  head: () => ({ meta: [{ title: "Create your Student Career & Scholarship Portal account" }] }),
   component: Register,
 });
 
@@ -18,7 +18,7 @@ function Register() {
             <div className="grid h-9 w-9 place-items-center rounded-xl bg-white/20 backdrop-blur">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <span className="font-bold">CareerScope</span>
+            <span className="font-bold">Student Career & Scholarship Portal</span>
           </Link>
           <div>
             <h2 className="text-4xl font-bold leading-tight">
@@ -41,7 +41,7 @@ function Register() {
               ))}
             </div>
           </div>
-          <p className="text-xs text-primary-foreground/60">© 2026 CareerScope</p>
+          <p className="text-xs text-primary-foreground/60">© 2026 Student Career & Scholarship Portal</p>
         </div>
 
         <div className="flex flex-col px-6 py-10 sm:px-10 lg:px-16">
@@ -50,7 +50,7 @@ function Register() {
               <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
                 <GraduationCap className="h-5 w-5" />
               </div>
-              <span className="font-bold">CareerScope</span>
+              <span className="font-bold">Student Career & Scholarship Portal</span>
             </Link>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Create student account</h1>
             <p className="mt-2 text-sm text-muted-foreground">

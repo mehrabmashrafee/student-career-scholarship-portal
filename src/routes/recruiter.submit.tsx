@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/recruiter/submit")({
-  head: () => ({ meta: [{ title: "Submit opportunity — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Submit opportunity — Student Career & Scholarship Portal" }] }),
   component: Submit,
 });
 

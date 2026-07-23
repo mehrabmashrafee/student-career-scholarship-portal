@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { opportunities } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/admin/verification")({
-  head: () => ({ meta: [{ title: "Opportunity verification — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Opportunity verification — Student Career & Scholarship Portal" }] }),
   component: Verification,
 });
 

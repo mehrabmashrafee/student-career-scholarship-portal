@@ -5,7 +5,7 @@ import { StatusBadge } from "@/components/site/StatusBadge";
 import { applications, opportunities } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/student/applications")({
-  head: () => ({ meta: [{ title: "Application tracking — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Application tracking — Student Career & Scholarship Portal" }] }),
   component: Tracking,
 });
 

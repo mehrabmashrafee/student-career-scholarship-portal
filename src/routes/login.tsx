@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({ meta: [{ title: "Login — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Login — Student Career & Scholarship Portal" }] }),
   component: Login,
 });
 
@@ -28,7 +28,7 @@ function Login() {
           <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary text-primary-foreground shadow-soft">
             <GraduationCap className="h-5 w-5" />
           </div>
-          <span className="text-lg font-bold">CareerScope</span>
+          <span className="text-lg font-bold">Student Career & Scholarship Portal</span>
         </Link>
 
         <div className="rounded-3xl border border-border bg-card p-8 shadow-card">
@@ -75,7 +75,7 @@ function Login() {
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            New to CareerScope?{" "}
+            New to Student Career & Scholarship Portal?{" "}
             <Link to="/register" className="font-semibold text-primary hover:underline">Create account</Link>
           </p>
         </div>

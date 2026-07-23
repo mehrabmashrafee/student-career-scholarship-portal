@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { opportunities, type OpportunityCategory } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/student/search")({
-  head: () => ({ meta: [{ title: "Search opportunities — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Search opportunities — Student Career & Scholarship Portal" }] }),
   component: SearchPage,
 });
 

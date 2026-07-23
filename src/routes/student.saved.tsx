@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { opportunities } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/student/saved")({
-  head: () => ({ meta: [{ title: "Saved opportunities — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Saved opportunities — Student Career & Scholarship Portal" }] }),
   component: Saved,
 });
 

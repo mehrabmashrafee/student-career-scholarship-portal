@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query'
-import { Router } from '@tanstack/react-router'
+import { createRouter, type Router } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 
 export const queryClient = new QueryClient({
@@ -14,7 +14,7 @@ let router: Router | undefined
 
 export function getRouter() {
   if (!router) {
-    router = new Router({
+    router = createRouter({
       routeTree,
       context: {
         queryClient,

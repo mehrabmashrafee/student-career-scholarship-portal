@@ -50,7 +50,7 @@ const navConfig: Record<Role, { items: NavItem[]; label: string; user: { name: s
   },
   admin: {
     label: "Admin",
-    user: { name: "Admin User", email: "admin@careerscope.io", initials: "AD" },
+    user: { name: "Admin User", email: "admin@studentcareerandscholarshipportal.edu", initials: "AD" },
     items: [
       { to: "/admin", label: "Overview", icon: LayoutDashboard },
       { to: "/admin/verification", label: "Verification", icon: ShieldCheck },
@@ -90,7 +90,7 @@ export function DashboardShell({
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold">CareerScope</p>
+            <p className="truncate text-sm font-bold">Student Career & Scholarship Portal</p>
             <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <RoleIcon className="h-3 w-3" /> {config.label} Portal
             </p>

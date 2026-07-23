@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { users, type User } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/admin/users")({
-  head: () => ({ meta: [{ title: "User management — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "User management — Student Career & Scholarship Portal" }] }),
   component: UserManagement,
 });
 

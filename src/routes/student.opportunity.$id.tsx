@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { opportunities } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/student/opportunity/$id")({
-  head: () => ({ meta: [{ title: "Opportunity details — CareerScope" }] }),
+  head: () => ({ meta: [{ title: "Opportunity details — Student Career & Scholarship Portal" }] }),
   component: Details,
   notFoundComponent: () => <p className="p-10">Opportunity not found.</p>,
 });
@@ -84,7 +84,7 @@ function Details() {
           <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
             <h3 className="text-sm font-bold">Verification status</h3>
             <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-success/10 px-3 py-2 text-sm font-semibold text-emerald-700">
-              <BadgeCheck className="h-4 w-4" /> Verified by CareerScope admins
+              <BadgeCheck className="h-4 w-4" /> Verified by Student Career & Scholarship Portal admins
             </p>
             <p className="mt-3 text-xs text-muted-foreground">
               We confirmed this listing directly with {opp.organization}. Always apply through official channels.
