@@ -83,10 +83,10 @@ export function DashboardShell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
-        <div className="flex h-16 items-center gap-2 border-b border-sidebar-border px-5">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-primary-foreground">
+    <div className="flex min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.08),_transparent_28%)]">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-border/70 bg-white/70 backdrop-blur-xl lg:flex">
+        <div className="flex h-20 items-center gap-2 border-b border-border/70 px-5">
+          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-primary-foreground shadow-[0_16px_40px_-18px_rgba(37,99,235,0.45)]">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="min-w-0">
@@ -105,10 +105,10 @@ export function DashboardShell({
                 key={item.to}
                 to={item.to}
                 className={[
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all",
                   active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
+                    ? "bg-primary/10 text-primary shadow-sm"
+                    : "text-muted-foreground hover:bg-primary/5 hover:text-foreground",
                 ].join(" ")}
               >
                 <Icon className="h-4 w-4" />
@@ -117,9 +117,9 @@ export function DashboardShell({
             );
           })}
         </nav>
-        <div className="border-t border-sidebar-border p-3">
-          <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-            <Avatar className="h-9 w-9">
+        <div className="border-t border-border/70 p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-border/70 bg-slate-50/80 px-2 py-2">
+            <Avatar className="h-10 w-10">
               <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
                 {config.user.initials}
               </AvatarFallback>
@@ -136,7 +136,7 @@ export function DashboardShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-border/70 bg-white/70 backdrop-blur-xl">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <div className="relative hidden flex-1 max-w-md md:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -162,7 +162,7 @@ export function DashboardShell({
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
+            <div className="mb-6 flex flex-col gap-4 rounded-[1.75rem] border border-border/70 bg-white/70 p-5 shadow-[0_24px_80px_-36px_rgba(15,23,42,0.28)] backdrop-blur-xl sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
                 {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
